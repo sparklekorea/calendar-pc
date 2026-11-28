@@ -311,7 +311,7 @@ footer .docs{margin-top:8px}
 
   <div class="cards rv">
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg></div><b data-t="c1">채팅</b><span data-t="c1d">키보드로 편하게, 대화방은 따로 창으로.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div><b data-t="c2">PC 알림</b><span data-t="c2d">창을 닫아도 트레이에서 새 메시지를 알려 줘요.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div><b data-t="c2">PC 알림</b><span data-t="c2d">창을 닫아도 트레이에서 새 메시지를 알려 주고, PC를 쓰는 동안 휴대폰 알림은 조용히.</span></div>
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><b data-t="c3">자동 업데이트</b><span data-t="c3d">새 버전은 알아서 받아 두었다가 적용돼요.</span></div>
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><b data-t="c4">7개 언어</b><span data-t="c4d">한국어·영어·일본어·중국어·스페인어·포르투갈어·독일어</span></div>
   </div>
@@ -376,6 +376,7 @@ footer .docs{margin-top:8px}
     <div class="qgroup"><h3 data-t="qg4">채팅·기타</h3>
       <details><summary data-t="q17">채팅으로 무엇을 보낼 수 있나요?</summary><p data-t="a17">친구·그룹·일정 대화방에서 글, 사진, 파일, 연락처, 일정을 보낼 수 있어요. 사진은 크게 보고 저장·공유할 수 있어요.</p></details>
       <details><summary data-t="q18">휴대폰을 바꾸면 기록은요?</summary><p data-t="a18">같은 계정으로 로그인하면 일정이 그대로 이어져요. 클라우드 백업(설정 → 백업)에 올려 둔 것은 언제든 불러올 수 있어요.</p></details>
+      <details><summary data-t="q20">구글·삼성·네이버 달력의 일정을 옮겨 올 수 있나요?</summary><p data-t="a20">네. 설정 → 데이터 백업에서 쓰던 달력(구글·삼성·네이버·타임트리·아이폰·아웃룩)을 고르면 방법이 나와요. 달력 주소나 .ics 파일로 일정을 가져오고, 내 일정을 다른 달력으로 내보낼 수도 있어요.</p></details>
       <details><summary data-t="q19">아이폰이나 맥에서도 되나요?</summary><p data-t="a19">지금은 안드로이드(Google Play)와 윈도우 10·11을 지원해요. 아이폰은 준비 중이에요.</p></details>
     </div>
   </div>
@@ -464,7 +465,7 @@ var EN = {
   r3h: 'A calendar that stays on your desktop', r3p: 'See today without opening the program, with a desktop widget and a one-line calendar above the taskbar.',
   r3a: 'Desktop calendar widget', r3b: 'One-line calendar above the taskbar', r3c: "Today's remaining count on the tray icon",
   c1: 'Chat', c1d: 'Type comfortably and pop chats out into their own windows.',
-  c2: 'PC alerts', c2d: 'New-message alerts from the tray, even with the window closed.',
+  c2: 'PC alerts', c2d: 'New-message alerts from the tray, even with the window closed, and quiet phone alerts while you use the PC.',
   c3: 'Auto updates', c3d: 'New versions download on their own and apply automatically.',
   c4: '7 languages', c4d: 'Korean, English, Japanese, Chinese, Spanish, Portuguese, German',
   dl: 'Free download for Windows',
@@ -517,6 +518,7 @@ var EN = {
   a18: "Sign in with the same account and your events carry over. Anything in cloud backup (Settings → Backup) can be restored at any time.",
   q19: "Does it work on iPhone or Mac?",
   a19: "For now it supports Android (Google Play) and Windows 10 and 11. iPhone is in the works.",
+  q20: "Can I bring over events from Google, Samsung or Naver Calendar?", a20: "Yes. In Settings → Data backup, pick the calendar you used (Google, Samsung, Naver, TimeTree, iPhone or Outlook) to see the steps. Import events from a calendar address or an .ics file, and export yours to another calendar too.",
   fH: 'One calendar, starting today', fP: 'Start on your phone, see it big on your PC.', all: 'All PC versions'
 };
 var JA = {
@@ -542,7 +544,7 @@ var JA = {
   r3h: "デスクトップにいつもあるカレンダー", r3p: "プログラムを開かなくても、デスクトップウィジェットとタスクバー上の1行カレンダーで今日の予定をチェック。",
   r3a: "デスクトップのカレンダーウィジェット", r3b: "タスクバー上の1行カレンダー", r3c: "トレイアイコンに今日の残り予定数",
   c1: "チャット", c1d: "キーボードで快適に。トークルームは別ウィンドウで。",
-  c2: "PC通知", c2d: "ウィンドウを閉じても、トレイから新着メッセージをお知らせ。",
+  c2: "PC通知", c2d: "ウィンドウを閉じても、トレイから新着メッセージをお知らせ。PC を使っている間はスマホの通知を静かに。",
   c3: "自動アップデート", c3d: "新しいバージョンは自動でダウンロードして適用。",
   c4: "7言語対応", c4d: "韓国語・英語・日本語・中国語・スペイン語・ポルトガル語・ドイツ語",
   dl: "Windows版を無料ダウンロード",
@@ -595,6 +597,7 @@ var JA = {
   a18: "同じアカウントでログインすれば予定はそのまま引き継がれます。クラウドバックアップ（設定 → バックアップ）に保存したものはいつでも復元できます。",
   q19: "iPhone や Mac でも使えますか？",
   a19: "今は Android（Google Play）と Windows 10・11 に対応しています。iPhone 版は準備中です。",
+  q20: "Google・Samsung・Naver カレンダーの予定を移せますか？", a20: "はい。設定 → データのバックアップで使っていたカレンダー（Google・Samsung・Naver・TimeTree・iPhone・Outlook）を選ぶと手順が出ます。カレンダーの URL や .ics ファイルで予定を取り込み、自分の予定をほかのカレンダーへ書き出すこともできます。",
   fH: "今日から、カレンダー1枚で", fP: "スマホではじめて、PCで大きく見よう。", all: "PC版の全バージョン"
 };
 var ZH = {
@@ -620,7 +623,7 @@ var ZH = {
   r3h: "常驻桌面的日历", r3p: "不用打开程序，通过桌面小组件和任务栏上方的单行日历查看今天的日程。",
   r3a: "桌面日历小组件", r3b: "任务栏上方的单行日历", r3c: "托盘图标显示今天剩余日程数",
   c1: "聊天", c1d: "用键盘轻松打字，聊天室可单独开窗口。",
-  c2: "电脑通知", c2d: "关掉窗口也能从托盘收到新消息提醒。",
+  c2: "电脑通知", c2d: "关掉窗口也能从托盘收到新消息提醒；使用电脑时，手机通知静音。",
   c3: "自动更新", c3d: "新版本自动下载并安装。",
   c4: "7种语言", c4d: "韩语、英语、日语、中文、西班牙语、葡萄牙语、德语",
   dl: "免费下载 Windows 版",
@@ -673,6 +676,7 @@ var ZH = {
   a18: "用同一账号登录，日程会原样保留。上传到云端备份（设置 → 备份）的内容随时都能恢复。",
   q19: "iPhone 或 Mac 能用吗？",
   a19: "目前支持 Android（Google Play）和 Windows 10、11。iPhone 版正在准备中。",
+  q20: "可以把谷歌、三星、Naver 日历的日程搬过来吗？", a20: "可以。在 设置 → 数据备份 中选择你用过的日历（谷歌、三星、Naver、TimeTree、iPhone、Outlook），就会显示操作方法。可以通过日历地址或 .ics 文件导入日程，也可以把自己的日程导出到其他日历。",
   fH: "从今天起，一张日历就够了", fP: "在手机上开始，在电脑上看个清楚。", all: "电脑版所有版本"
 };
 var ES = {
@@ -698,7 +702,7 @@ var ES = {
   r3h: "Un calendario siempre en tu escritorio", r3p: "Ve el día de hoy sin abrir el programa, con un widget de escritorio y un calendario de una línea sobre la barra de tareas.",
   r3a: "Widget de calendario en el escritorio", r3b: "Calendario de una línea sobre la barra de tareas", r3c: "Citas que quedan hoy en el icono de la bandeja",
   c1: "Chat", c1d: "Escribe cómodo con el teclado y abre los chats en su propia ventana.",
-  c2: "Avisos en el PC", c2d: "Avisos de mensajes nuevos desde la bandeja, aunque cierres la ventana.",
+  c2: "Avisos en el PC", c2d: "Avisos de mensajes nuevos desde la bandeja, aunque cierres la ventana, y avisos del móvil en silencio mientras usas el PC.",
   c3: "Actualización automática", c3d: "Las nuevas versiones se descargan y se aplican solas.",
   c4: "7 idiomas", c4d: "Coreano, inglés, japonés, chino, español, portugués y alemán",
   dl: "Descarga gratis para Windows",
@@ -751,6 +755,7 @@ var ES = {
   a18: "Inicia sesión con la misma cuenta y tus citas siguen ahí. Lo que tengas en la copia en la nube (Ajustes → Copia de seguridad) se puede restaurar cuando quieras.",
   q19: "¿Funciona en iPhone o Mac?",
   a19: "Por ahora es compatible con Android (Google Play) y Windows 10 y 11. La versión para iPhone está en camino.",
+  q20: "¿Puedo traer eventos de Google, Samsung o Naver Calendar?", a20: "Sí. En Ajustes → Copia de seguridad de datos, elige el calendario que usabas (Google, Samsung, Naver, TimeTree, iPhone u Outlook) y verás los pasos. Importa eventos desde una dirección de calendario o un archivo .ics, y exporta los tuyos a otro calendario.",
   fH: "Un solo calendario, desde hoy", fP: "Empieza en el móvil y míralo en grande en el PC.", all: "Todas las versiones para PC"
 };
 var PT = {
@@ -776,7 +781,7 @@ var PT = {
   r3h: "Um calendário sempre na área de trabalho", r3p: "Veja o dia sem abrir o programa, com um widget na área de trabalho e um calendário de uma linha acima da barra de tarefas.",
   r3a: "Widget de calendário na área de trabalho", r3b: "Calendário de uma linha acima da barra de tarefas", r3c: "Compromissos restantes de hoje no ícone da bandeja",
   c1: "Chat", c1d: "Digite com conforto e abra as conversas em janelas próprias.",
-  c2: "Alertas no PC", c2d: "Alertas de novas mensagens pela bandeja, mesmo com a janela fechada.",
+  c2: "Alertas no PC", c2d: "Alertas de novas mensagens pela bandeja, mesmo com a janela fechada, e alertas do celular em silêncio enquanto você usa o PC.",
   c3: "Atualização automática", c3d: "Novas versões são baixadas e aplicadas sozinhas.",
   c4: "7 idiomas", c4d: "Coreano, inglês, japonês, chinês, espanhol, português e alemão",
   dl: "Download grátis para Windows",
@@ -829,6 +834,7 @@ var PT = {
   a18: "Entre com a mesma conta e seus compromissos continuam lá. O que estiver no backup na nuvem (Configurações → Backup) pode ser restaurado quando quiser.",
   q19: "Funciona no iPhone ou no Mac?",
   a19: "Por enquanto, funciona no Android (Google Play) e no Windows 10 e 11. A versão para iPhone está a caminho.",
+  q20: "Posso trazer eventos do Google, Samsung ou Naver Calendar?", a20: "Sim. Em Configurações → Backup de dados, escolha o calendário que você usava (Google, Samsung, Naver, TimeTree, iPhone ou Outlook) para ver o passo a passo. Importe eventos por um endereço de calendário ou arquivo .ics e exporte os seus para outro calendário.",
   fH: "Um só calendário, a partir de hoje", fP: "Comece no celular e veja em tela grande no PC.", all: "Todas as versões para PC"
 };
 var DE = {
@@ -854,7 +860,7 @@ var DE = {
   r3h: "Ein Kalender, der auf dem Desktop bleibt", r3p: "Den heutigen Tag sehen, ohne das Programm zu öffnen: mit Desktop-Widget und einzeiligem Kalender über der Taskleiste.",
   r3a: "Kalender-Widget für den Desktop", r3b: "Einzeiliger Kalender über der Taskleiste", r3c: "Heute noch offene Termine am Tray-Symbol",
   c1: "Chat", c1d: "Bequem mit der Tastatur schreiben, Chats in eigenen Fenstern.",
-  c2: "PC-Benachrichtigungen", c2d: "Neue Nachrichten über das Tray, auch bei geschlossenem Fenster.",
+  c2: "PC-Benachrichtigungen", c2d: "Neue Nachrichten über das Tray, auch bei geschlossenem Fenster – und leise Handy-Benachrichtigungen, solange du am PC bist.",
   c3: "Automatische Updates", c3d: "Neue Versionen werden von selbst geladen und installiert.",
   c4: "7 Sprachen", c4d: "Koreanisch, Englisch, Japanisch, Chinesisch, Spanisch, Portugiesisch, Deutsch",
   dl: "Kostenlos für Windows herunterladen",
@@ -907,6 +913,7 @@ var DE = {
   a18: "Mit demselben Konto anmelden, und deine Termine sind wieder da. Was im Cloud-Backup liegt (Einstellungen → Backup), kannst du jederzeit wiederherstellen.",
   q19: "Läuft es auf iPhone oder Mac?",
   a19: "Im Moment werden Android (Google Play) und Windows 10 und 11 unterstützt. Eine iPhone-Version ist in Arbeit.",
+  q20: "Kann ich Termine aus Google, Samsung oder Naver Kalender übernehmen?", a20: "Ja. Unter Einstellungen → Datensicherung den bisherigen Kalender (Google, Samsung, Naver, TimeTree, iPhone oder Outlook) wählen – dann erscheint die Anleitung. Termine per Kalenderadresse oder .ics-Datei importieren und eigene Termine in einen anderen Kalender exportieren.",
   fH: "Ab heute ein Kalender für alles", fP: "Am Handy starten, am PC groß sehen.", all: "Alle PC-Versionen"
 };
 var KO = {};
