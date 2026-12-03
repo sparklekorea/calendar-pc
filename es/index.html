@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="darkreader-lock">
 <title>Sparkle Calendar</title>
-<meta name="description" content="Un calendario para freelancers y trabajadores de campo. Tu agenda, tus pagos y lo pendiente de cobro en un solo calendario. App para móvil y programa para Windows.">
+<meta name="description" content="Un calendario para freelancers y trabajadores de campo. Tu agenda, tus pagos y lo pendiente de cobro en un solo calendario. Programa para Windows; apps para Android e iOS próximamente.">
 <link rel="canonical" href="https://calendar.sparklekorea.com/es/">
 <link rel="alternate" hreflang="ko" href="https://calendar.sparklekorea.com/">
 <link rel="alternate" hreflang="en" href="https://calendar.sparklekorea.com/en/">
@@ -29,7 +29,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://calendar.sparklekorea.com/es/">
 <meta property="og:title" content="Sparkle Calendar — tu agenda y tu dinero en un solo calendario">
-<meta property="og:description" content="Un calendario para freelancers y trabajadores de campo. App para móvil y programa para Windows.">
+<meta property="og:description" content="Un calendario para freelancers y trabajadores de campo. Programa para Windows; apps para Android e iOS próximamente.">
 <meta property="og:image" content="https://calendar.sparklekorea.com/img/og.jpg">
 <meta name="theme-color" content="#0d0e12">
 <link rel="icon" href="../icon.png">
@@ -76,6 +76,8 @@ select.lang option{background:var(--bg);color:var(--text)}
 .btn-line{border:1px solid var(--line);color:var(--text);background:rgba(231,201,137,.05)}
 .btn-line:hover{background:rgba(231,201,137,.1);transform:translateY(-1px)}
 .btn-line svg{stroke:var(--gold)}
+.btn-soon{border:1px dashed var(--line);color:var(--muted);cursor:default}
+.btn-soon svg{fill:currentColor}
 
 /* 첫 화면 */
 .hero{position:relative;padding:76px 0 90px;overflow:hidden}
@@ -214,171 +216,192 @@ footer .docs{margin-top:8px}
   .widgets{padding:22px}
   .btn{width:100%;justify-content:center}
 }
+
+/* 실제 화면으로 따라 하기 (2026-12) */
+#guide .gd-note{margin:6px auto 0;max-width:720px;font-size:.88rem;color:var(--muted);text-align:center}
+#guide .gd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+#guide .gd-card{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+#guide .gd-card img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+#guide .gd-card img{aspect-ratio:4/5;object-fit:cover;object-position:top}
+#guide .gd-card h3{margin:2px 0 0;font-size:1.12rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#guide .gd-tag{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--gold)}
+#guide .gd-card ol{margin:0;padding-left:1.25em;color:var(--text);line-height:1.7;font-size:.95rem}
+#guide .gd-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
+#guide .gd-card .gd-more{margin-top:auto;display:inline-block;color:var(--gold2);font-weight:700;font-size:.95rem}
+#guide .gd-card .gd-more:hover{text-decoration:underline}
+@media (max-width:980px){#guide .gd-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){#guide .gd-cards{grid-template-columns:1fr}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Sparkle Calendar","url":"https://calendar.sparklekorea.com/es/","description":"Un calendario para freelancers y trabajadores de campo. Tu agenda, tus pagos y lo pendiente de cobro en un solo calendario. Programa para Windows; apps para Android e iOS próximamente.","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","inLanguage":"es","publisher":{"@type":"Organization","@id":"https://sparklekorea.com/#org","name":"스파클코리아","alternateName":"Sparkle Korea","url":"https://sparklekorea.com/","email":"contact@sparklekorea.com"}}]}</script>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#"><img src="../icon.png" alt=""><span data-t="brand">스파클달력</span></a>
-  <div class="links"><a href="#app" data-t="nav1">기능</a><a href="#pc" data-t="nav2">PC 프로그램</a><a href="#faq" data-t="nav3">자주 묻는 질문</a></div>
+  <a class="logo" href="#"><img src="../icon.png" alt=""><span data-t="brand">Sparkle Calendar</span></a>
+  <div class="links"><a href="#app" data-t="nav1">Funciones</a><a href="#pc" data-t="nav2">App para PC</a><a href="#faq" data-t="nav3">Preguntas</a></div>
   <span class="sp"></span>
   <select class="lang" id="lang" aria-label="Language"></select>
-  <a class="navdl" href="#top" data-t="navdl">다운로드</a>
+  <a class="navdl" href="#top" data-t="navdl">Descargar</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="badge"><i></i><span data-t="badge">프리랜서·현장직을 위한 달력</span></span>
-    <h1 data-t="h1">일정과 돈을<br><span class="gold">한 달력에서</span></h1>
-    <p class="lead" data-t="lead">언제 어디서 일했는지, 얼마를 받았고 얼마를 못 받았는지. 스파클달력이 달력 한 장에 정리해 드려요. 휴대폰과 PC가 같은 계정으로 이어져요.</p>
+    <span class="badge"><i></i><span data-t="badge">Un calendario para autónomos y trabajadores de campo</span></span>
+    <h1 data-t="h1">Tu agenda y tu dinero,<br><span class="gold">en un solo calendario</span></h1>
+    <p class="lead" data-t="lead">Dónde trabajaste, cuánto cobraste y cuánto te deben. Sparkle Calendar lo pone todo en un calendario, y tu móvil y tu PC se sincronizan con la misma cuenta.</p>
     <div class="btns" id="get">
-      <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.freelance.calendar" target="_blank" rel="noopener">
+      <span class="btn btn-soon">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 2.8c-.3.2-.5.6-.5 1.1v16.2c0 .5.2.9.5 1.1l9.1-9.2zM15 13.4l2.6 2.6-11 6.3zM15 10.6 6.6 1.7l11 6.3zM18.7 8.7l3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.8-2.8z"/></svg>
-        <span class="t"><small data-t="gpS">휴대폰 앱</small><span data-t="gp">Google Play</span></span>
-      </a>
+        <span class="t"><small data-t="gpS">App para móvil · Google Play</small><span data-t="gp">Próximamente</span></span>
+      </span>
+      <span class="btn btn-soon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h8V5zm3 14.2v1.4h2v-1.4z"/></svg>
+        <span class="t"><small data-t="iosS">App para iPhone · App Store</small><span data-t="gp">Próximamente</span></span>
+      </span>
       <a class="btn btn-line dlLink" href="#">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        <span class="t"><small data-t="winS">PC 프로그램 · 무료</small><span data-t="win">Windows 다운로드</span></span>
+        <span class="t"><small data-t="winS">App para PC · Gratis</small><span data-t="win">Descargar para Windows</span></span>
       </a>
     </div>
-    <div class="note" data-t="note">휴대폰 앱 무료 · 프리미엄 30일 무료 체험</div>
-    <div class="onphone" id="onphone" data-t="onphone">PC 프로그램은 PC에서 <b>calendar.sparklekorea.com</b> 을 열어 받아 주세요.</div>
+    <div class="note" data-t="note">Las apps para móvil (Android e iOS) llegarán pronto · La app para PC ya está disponible</div>
+    <div class="onphone" id="onphone" data-t="onphone">Para la app de PC, abre <b>calendar.sparklekorea.com</b> en tu ordenador.</div>
   </div>
   <div class="stage">
-    <div class="pc"><img src="../img/pcw_calendar.webp" width="1440" height="976" alt="스파클달력 PC 프로그램 달력 화면"></div>
-    <div class="phone"><img src="../img/m_main.webp" width="540" height="1170" alt="스파클달력 휴대폰 앱 달력 화면"></div>
+    <div class="pc"><img src="../img/pcw_calendar.webp" width="1440" height="976" alt="Calendario de Sparkle Calendar para PC"></div>
+    <div class="phone"><img src="../img/m_main.webp" width="540" height="1170" alt="Calendario de la app móvil Sparkle Calendar"></div>
   </div>
 </div></header>
 
 <section id="app" class="alt"><div class="wrap">
-  <div class="sec-h rv"><small data-t="appS">휴대폰 앱</small><h2 data-t="appH">일하는 사람의 하루에 맞춘 기능</h2><p data-t="appP">일정을 적으면 돈 계산은 스파클달력이 해요.</p></div>
+  <div class="sec-h rv"><small data-t="appS">APP PARA MÓVIL</small><h2 data-t="appH">Pensada para tu día de trabajo</h2><p data-t="appP">Tú apuntas la agenda; Sparkle Calendar hace las cuentas.</p></div>
   <div class="phones">
-    <div class="pf rv"><div class="phone"><img src="../img/m_main.webp" width="540" height="1170" alt="" loading="lazy"></div><b data-t="m1">달력에 돈이 보여요</b><span data-t="m1d">날마다 번 돈, 이번 달 입금·미입금 합계가 달력 위에.</span></div>
-    <div class="pf rv"><div class="phone"><img src="../img/m_edit.webp" width="540" height="1170" alt="" loading="lazy"></div><b data-t="m2">인건비 자동 계산</b><span data-t="m2d">날짜마다 시간·금액을 넣으면 3.3% 공제 후 실수령까지.</span></div>
-    <div class="pf rv"><div class="phone"><img src="../img/m_autoclock.webp" width="540" height="1170" alt="" loading="lazy"></div><b><span data-t="m3">자동 출퇴근</span><span class="tag">PREMIUM</span></b><span data-t="m3d">현장에 도착하면 출근, 떠나면 퇴근을 알아서 기록.</span></div>
-    <div class="pf rv"><div class="phone"><img src="../img/m_chat.webp" width="540" height="1170" alt="" loading="lazy"></div><b data-t="m4">팀 대화방</b><span data-t="m4d">같이 일하는 사람들과 대화하고, 공유한 일정은 내 달력으로.</span></div>
-    <div class="pf rv"><div class="phone"><img src="../img/m_clients.webp" width="540" height="1170" alt="" loading="lazy"></div><b data-t="m5">가계부·거래처</b><span data-t="m5d">거래처별로 받을 돈을 한눈에. 세금 신고 준비도 쉽게.</span></div>
+    <div class="pf rv"><div class="phone"><img src="../img/m_main.webp" width="540" height="1170" alt="Calendario en el móvil" loading="lazy"></div><b data-t="m1">El dinero, en tu calendario</b><span data-t="m1d">Lo que ganas cada día y los totales cobrados y pendientes del mes, sobre el calendario.</span></div>
+    <div class="pf rv"><div class="phone"><img src="../img/m_edit.webp" width="540" height="1170" alt="Edición de un evento: horas e importe por fecha" loading="lazy"></div><b data-t="m2">Cálculo automático del pago</b><span data-t="m2d">Pon horas e importe por día y ve lo que te queda tras la retención.</span></div>
+    <div class="pf rv"><div class="phone"><img src="../img/m_autoclock.webp" width="540" height="1170" alt="Botones de entrada y salida bajo el calendario" loading="lazy"></div><b><span data-t="m3">Fichaje automático</span><span class="tag">PREMIUM</span></b><span data-t="m3d">Ficha la entrada al llegar a la obra y la salida al irte.</span></div>
+    <div class="pf rv"><div class="phone"><img src="../img/m_chat.webp" width="540" height="1170" alt="Pantalla de chat" loading="lazy"></div><b data-t="m4">Chat de equipo</b><span data-t="m4d">Habla con tu equipo y añade a tu calendario las citas compartidas.</span></div>
+    <div class="pf rv"><div class="phone"><img src="../img/m_clients.webp" width="540" height="1170" alt="Vista de clientes en las cuentas" loading="lazy"></div><b data-t="m5">Cuentas y clientes</b><span data-t="m5d">Mira cuánto te debe cada cliente. Los impuestos, más fáciles.</span></div>
   </div>
 
   <div class="widgets rv">
     <div>
       <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></div>
-      <h3 data-t="wH">홈 화면 위젯</h3>
-      <p data-t="wP">앱을 열지 않아도 홈 화면에서 이번 달 일정과 시계·날씨를 바로 봐요.</p>
+      <h3 data-t="wH">Widgets de pantalla de inicio</h3>
+      <p data-t="wP">Ve el mes, la hora y el tiempo sin abrir la app.</p>
     </div>
     <div class="wg">
-      <img src="../img/w_calendar.webp" width="472" height="632" alt="" loading="lazy">
-      <div class="col"><img src="../img/w_clock.webp" width="452" height="286" alt="" loading="lazy"><img src="../img/w_weather.webp" width="452" height="286" alt="" loading="lazy"></div>
+      <img src="../img/w_calendar.webp" width="472" height="632" alt="Widget de calendario del móvil" loading="lazy">
+      <div class="col"><img src="../img/w_clock.webp" width="452" height="286" alt="Widget de fichaje" loading="lazy"><img src="../img/w_weather.webp" width="452" height="286" alt="Widget del tiempo" loading="lazy"></div>
     </div>
   </div>
 </div></section>
 
 <section id="pc"><div class="wrap">
-  <div class="sec-h rv"><small data-t="pcS">PC 프로그램</small><h2 data-t="pcH">휴대폰 달력 그대로, PC 큰 화면에서</h2><p data-t="pcP">같은 계정으로 로그인하면 일정·가계부·채팅이 그대로 이어져요. 휴대폰에서 고치면 PC에도 바로.</p></div>
+  <div class="sec-h rv"><small data-t="pcS">APP PARA PC</small><h2 data-t="pcH">Tu calendario del móvil, en la pantalla grande</h2><p data-t="pcP">Inicia sesión con la misma cuenta y tu agenda, cuentas y chats te siguen. Cambia algo en el móvil y lo verás en el PC al instante.</p></div>
 
   <div class="pcrow rv">
     <div class="txt">
       <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-      <h3 data-t="r1h">한 달이 한 화면에</h3>
-      <p data-t="r1p">큰 달력에서 한 달을 한눈에 보고, 마우스로 바로 만들고 옮겨요.</p>
-      <ul class="chk"><li data-t="r1a">빈칸을 두 번 누르면 새 일정</li><li data-t="r1b">끌어다 놓으면 이동·복사</li><li data-t="r1c">Ctrl+F 로 검색, 휠로 달 넘기기</li></ul>
+      <h3 data-t="r1h">Todo el mes en una pantalla</h3>
+      <p data-t="r1p">Ve el mes de un vistazo y crea o mueve citas con el ratón.</p>
+      <ul class="chk"><li data-t="r1a">Doble clic en un día vacío para una nueva cita</li><li data-t="r1b">Arrastra para mover o copiar</li><li data-t="r1c">Ctrl+F para buscar, rueda para cambiar de mes</li></ul>
     </div>
-    <div class="shot"><img src="../img/pcw_calendar.webp" width="1440" height="976" alt="" loading="lazy"></div>
+    <div class="shot"><img src="../img/pcw_calendar.webp" width="1440" height="976" alt="Ventana del calendario en PC" loading="lazy"></div>
   </div>
 
   <div class="pcrow rev rv">
-    <div class="shot"><img src="../img/pcw_ledger.webp" width="1440" height="976" alt="" loading="lazy"></div>
+    <div class="shot"><img src="../img/pcw_ledger.webp" width="1440" height="976" alt="Ventana de cuentas en PC" loading="lazy"></div>
     <div class="txt">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-      <h3 data-t="r2h">가계부·미수금을 큰 표로</h3>
-      <p data-t="r2p">한 해 수입, 받을 돈, 거래처별 리포트를 PC에서 정리해요.</p>
-      <ul class="chk"><li data-t="r2a">달마다 입금·미입금 막대</li><li data-t="r2b">오래된 미입금은 빨갛게</li><li data-t="r2c">거래처·세금 리포트</li></ul>
+      <h3 data-t="r2h">Cuentas y pendientes en tablas grandes</h3>
+      <p data-t="r2p">Ingresos del año, dinero por cobrar e informes por cliente, ordenados en tu PC.</p>
+      <ul class="chk"><li data-t="r2a">Barras de cobrado / pendiente por mes</li><li data-t="r2b">Lo pendiente desde hace tiempo, en rojo</li><li data-t="r2c">Informes de clientes e impuestos</li></ul>
     </div>
   </div>
 
   <div class="pcrow rv">
     <div class="txt">
       <div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-      <h3 data-t="r3h">바탕화면에 늘 떠 있는 달력</h3>
-      <p data-t="r3p">프로그램을 열지 않아도 바탕화면 위젯과 작업 표시줄 위 한 줄 달력으로 오늘 일정을 봐요.</p>
-      <ul class="chk"><li data-t="r3a">바탕화면 달력 위젯</li><li data-t="r3b">작업 표시줄 위 한 줄 달력</li><li data-t="r3c">트레이 아이콘에 오늘 남은 일정 수</li></ul>
+      <h3 data-t="r3h">Un calendario siempre en tu escritorio</h3>
+      <p data-t="r3p">Ve el día de hoy sin abrir el programa, con un widget de escritorio y un calendario de una línea sobre la barra de tareas.</p>
+      <ul class="chk"><li data-t="r3a">Widget de calendario en el escritorio</li><li data-t="r3b">Calendario de una línea sobre la barra de tareas</li><li data-t="r3c">Citas que quedan hoy en el icono de la bandeja</li></ul>
     </div>
     <div class="desk">
-      <img class="wd" src="../img/widget.webp" width="440" height="400" alt="" loading="lazy">
-      <img class="st" src="../img/strip.webp" width="440" height="39" alt="" loading="lazy">
+      <img class="wd" src="../img/widget.webp" width="440" height="400" alt="Widget de calendario en el escritorio" loading="lazy">
+      <img class="st" src="../img/strip.webp" width="440" height="39" alt="Calendario de una línea en PC" loading="lazy">
       <div class="tb"><i></i><i></i><i class="me"></i><i></i><b>09:26<br>2026-11-29</b></div>
     </div>
   </div>
 
   <div class="cards rv">
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg></div><b data-t="c1">채팅</b><span data-t="c1d">키보드로 편하게, 대화방은 따로 창으로.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div><b data-t="c2">PC 알림</b><span data-t="c2d">창을 닫아도 트레이에서 새 메시지를 알려 주고, PC를 쓰는 동안 휴대폰 알림은 조용히.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><b data-t="c3">자동 업데이트</b><span data-t="c3d">새 버전은 알아서 받아 두었다가 적용돼요.</span></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><b data-t="c4">7개 언어</b><span data-t="c4d">한국어·영어·일본어·중국어·스페인어·포르투갈어·독일어</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg></div><b data-t="c1">Chat</b><span data-t="c1d">Escribe cómodo con el teclado y abre los chats en su propia ventana.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></div><b data-t="c2">Avisos en el PC</b><span data-t="c2d">Avisos de mensajes nuevos desde la bandeja, aunque cierres la ventana, y avisos del móvil en silencio mientras usas el PC.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><b data-t="c3">Actualización automática</b><span data-t="c3d">Las nuevas versiones se descargan y se aplican solas.</span></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><b data-t="c4">7 idiomas</b><span data-t="c4d">Coreano, inglés, japonés, chino, español, portugués y alemán</span></div>
   </div>
 
   <div class="pcdl rv">
-    <a class="btn btn-gold dlLink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-t="dl">Windows용 무료 다운로드</span></a>
+    <a class="btn btn-gold dlLink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span data-t="dl">Descarga gratis para Windows</span></a>
     <div class="meta" id="meta"></div>
   </div>
 </div></section>
 
+
 <section id="install" class="alt"><div class="wrap">
-  <div class="sec-h rv"><small data-t="iS">PC 설치 방법</small><h2 data-t="iH">1분이면 끝나요</h2></div>
+  <div class="sec-h rv"><small data-t="iS">INSTALAR EN PC</small><h2 data-t="iH">Listo en un minuto</h2></div>
   <div class="steps rv">
-    <div class="step"><b data-t="s1">다운로드</b><span data-t="s1d">금색 다운로드 버튼을 눌러 설치 파일을 받아요.</span></div>
-    <div class="step"><b data-t="s2">실행</b><span data-t="s2d">받은 SparkleCalendar-Setup.exe 를 열어요.</span></div>
-    <div class="step"><b data-t="s3">파란 창이 나오면</b><span data-t="s3d">추가 정보 → 실행 을 눌러요. (아래 그림)</span></div>
-    <div class="step"><b data-t="s4">로그인</b><span data-t="s4d">설치가 저절로 끝나고 프로그램이 켜져요. 휴대폰에서 쓰던 방법(카카오·구글 등)으로 로그인해요.</span></div>
+    <div class="step"><b data-t="s1">Descargar</b><span data-t="s1d">Pulsa el botón dorado de descarga.</span></div>
+    <div class="step"><b data-t="s2">Ejecutar</b><span data-t="s2d">Abre el archivo SparkleCalendar-Setup.exe descargado.</span></div>
+    <div class="step"><b data-t="s3">Si sale una ventana azul</b><span data-t="s3d">Pulsa Más información → Ejecutar de todas formas. (ver abajo)</span></div>
+    <div class="step"><b data-t="s4">Iniciar sesión</b><span data-t="s4d">La instalación termina sola y se abre el programa. Inicia sesión igual que en el móvil (Google, Kakao…).</span></div>
   </div>
   <div class="ss rv">
     <div class="ssbox" aria-hidden="true">
-      <h4 data-t="ssh">Windows의 PC 보호</h4>
-      <p data-t="ssp">Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</p>
-      <span class="more" data-t="ssm">추가 정보</span>
-      <div class="bt"><span class="run" data-t="ssr">실행</span><span data-t="ssn">실행 안 함</span></div>
+      <h4 data-t="ssh">Windows protegió su PC</h4>
+      <p data-t="ssp">Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.</p>
+      <span class="more" data-t="ssm">Más información</span>
+      <div class="bt"><span class="run" data-t="ssr">Ejecutar de todas formas</span><span data-t="ssn">No ejecutar</span></div>
     </div>
     <div>
-      <h3 data-t="wh">이 창이 나와도 괜찮아요</h3>
-      <p data-t="wp">새로 나온 프로그램이라 윈도우가 아직 잘 몰라서 보여 주는 안내예요. 이 페이지에서 받은 파일이면 <b>추가 정보</b>를 누른 뒤 나오는 <b>실행</b> 버튼으로 설치하시면 돼요.</p>
+      <h3 data-t="wh">Esta ventana es normal</h3>
+      <p data-t="wp">Windows la muestra con programas nuevos que aún no conoce. Si descargaste el archivo desde esta página, pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</p>
     </div>
   </div>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <div class="sec-h rv"><small data-t="qS">자주 묻는 질문</small><h2 data-t="qH">궁금한 점</h2></div>
+  <div class="sec-h rv"><small data-t="qS">PREGUNTAS</small><h2 data-t="qH">Preguntas frecuentes</h2></div>
   <div class="faq rv">
-    <div class="qsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="qfind" type="search" autocomplete="off" placeholder="궁금한 점을 검색해 보세요 (예: 출근, 세금, 알림)"></div>
-    <p class="qnone" id="qnone" data-t="qnone">찾는 내용이 없어요. 다른 낱말로 검색해 보세요.</p>
-    <div class="qgroup"><h3 data-t="qg0">요금·체험</h3>
-      <details><summary data-t="q1">돈이 드나요?</summary><p data-t="a1">휴대폰 앱과 PC 프로그램 모두 무료로 쓸 수 있어요. 일정·달력·가계부·채팅·위젯은 무료예요. 자동 출퇴근, 인건비 자동 계산, 세금 정산, 거래처별 정산·리포트, 클라우드 자동 백업, 태양 궤적 AR 은 프리미엄이에요.</p></details>
-      <details><summary data-t="q2">무료 체험은 어떻게 되나요?</summary><p data-t="a2">처음 로그인한 날부터 30일 동안 프리미엄 기능을 모두 써 볼 수 있어요. 체험이 끝나도 적어 둔 일정·기록은 그대로 남고, 프리미엄 기능만 잠겨요.</p></details>
-      <details><summary data-t="q3">휴대폰에서 프리미엄을 사면 PC에서도 되나요?</summary><p data-t="a3">네. 결제는 휴대폰 앱(Google Play)에서 하고, 같은 계정으로 로그인한 PC 프로그램에서도 프리미엄이 열려요.</p></details>
+    <div class="qsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="qfind" type="search" autocomplete="off" placeholder="Busca una pregunta (p. ej.: fichaje, impuestos, avisos)"></div>
+    <p class="qnone" id="qnone" data-t="qnone">No hay resultados. Prueba con otra palabra.</p>
+    <div class="qgroup"><h3 data-t="qg0">Precio y prueba</h3>
+      <details><summary data-t="q1">¿Cuesta algo?</summary><p data-t="a1">La app para móvil y la de PC son gratis: citas, calendario, cuentas, chat y widgets. El fichaje automático, el cálculo automático del pago, la liquidación de impuestos, los informes por cliente, la copia automática en la nube y la vista AR de la trayectoria del sol son Premium.</p></details>
+      <details><summary data-t="q2">¿Cómo funciona la prueba gratis?</summary><p data-t="a2">Tienes todas las funciones Premium durante 30 días desde tu primer inicio de sesión. Al terminar, tus citas y registros se quedan; solo se bloquean las funciones Premium.</p></details>
+      <details><summary data-t="q3">Si compro Premium en el móvil, ¿funciona en el PC?</summary><p data-t="a3">Sí. Pagas en la app del móvil (Google Play) y Premium también se activa en la app de PC con la misma cuenta. Las apps para Android e iOS llegarán pronto.</p></details>
     </div>
-    <div class="qgroup"><h3 data-t="qg1">자동 출퇴근</h3>
-      <details><summary data-t="q4">자동 출퇴근은 어떻게 동작하나요?</summary><p data-t="a4">일정에 일하는 장소를 적어 두면, 그날 그 장소 근처(약 300m 안)에 도착할 때 출근이, 떠날 때 퇴근이 자동으로 찍히고 알림이 와요. 휴대폰 위치 권한을 <b>항상 허용</b>으로 두어야 해요.</p></details>
-      <details><summary data-t="q5">앱을 꺼 두어도 출근이 찍히나요?</summary><p data-t="a5">네. 앱을 열지 않아도 휴대폰이 뒤에서 위치를 보고 도착한 시각에 출근을 찍어요. 상단 알림줄에 "장소 자동 근무 기록"이 보이면 켜져 있는 거예요.</p></details>
-      <details><summary data-t="q6">출근 시간이 늦게 찍혔어요.</summary><p data-t="a6">휴대폰은 배터리를 아끼려고 많이 움직였을 때만 위치를 알려 줘요. 장소에 와서 가만히 있는 상태에서 일정을 만들거나 장소를 고치면, 앱을 열었을 때 확인해서 그 시각으로 찍힐 수 있어요. 일정을 눌러 출근 시간을 직접 고칠 수 있어요.</p></details>
-      <details><summary data-t="q7">밤새 일해서 날짜를 넘기면요?</summary><p data-t="a7">그대로 이어서 계산해요. 25일 07:00 출근, 26일 08:00 퇴근이면 25시간으로 기록돼요.</p></details>
-      <details><summary data-t="q8">하루에 장소가 여러 곳이면요?</summary><p data-t="a8">처음 장소에 도착할 때 출근, 마지막 장소를 떠날 때 퇴근으로 찍혀요.</p></details>
+    <div class="qgroup"><h3 data-t="qg1">Fichaje automático</h3>
+      <details><summary data-t="q4">¿Cómo funciona el fichaje automático?</summary><p data-t="a4">Añade un lugar de trabajo a la cita. Ese día, al llegar cerca (unos 300 m) se ficha la entrada y al irte la salida, con un aviso. El permiso de ubicación debe estar en <b>Permitir todo el tiempo</b>.</p></details>
+      <details><summary data-t="q5">¿Funciona con la app cerrada?</summary><p data-t="a5">Sí. El móvil revisa la ubicación en segundo plano y guarda la hora a la que llegas. Si ves el aviso "Registro automático de trabajo por lugar" en la barra de estado, está activo.</p></details>
+      <details><summary data-t="q6">Mi hora de entrada se registró tarde.</summary><p data-t="a6">Para ahorrar batería, el móvil solo informa de la ubicación cuando te mueves bastante. Si ya estabas en el lugar al crear o editar la cita, se comprueba al abrir la app y puede usar esa hora. Toca la cita para corregir la hora.</p></details>
+      <details><summary data-t="q7">¿Y si trabajo pasada la medianoche?</summary><p data-t="a7">Sigue contando. Entrada a las 07:00 del día 25 y salida a las 08:00 del 26 se registra como 25 horas.</p></details>
+      <details><summary data-t="q8">¿Y si trabajo en varios lugares el mismo día?</summary><p data-t="a8">Se ficha la entrada en el primer lugar y la salida al dejar el último.</p></details>
     </div>
-    <div class="qgroup"><h3 data-t="qg2">정산·세금</h3>
-      <details><summary data-t="q9">인건비는 어떻게 계산되나요?</summary><p data-t="a9">일정에 시급·일급 같은 단가를 적어 두면 근무 시간으로 자동 계산돼요. 하루 12시간을 넘긴 시간은 초과 수당으로 따로 셀 수 있어요.</p></details>
-      <details><summary data-t="q10">3.3% 나 부가세도 계산되나요?</summary><p data-t="a10">네. 프리랜서는 원천징수(3.3%)를 뺀 금액, 사업자는 부가세(10%)를 더한 금액으로 정산해요.</p></details>
-      <details><summary data-t="q11">입금됐는지 한눈에 볼 수 있나요?</summary><p data-t="a11">달력 위에 입금 완료·미입금 합계가 나오고, 거래처별로 모아 정산 내역서를 공유할 수 있어요.</p></details>
+    <div class="qgroup"><h3 data-t="qg2">Pago e impuestos</h3>
+      <details><summary data-t="q9">¿Cómo se calcula el pago?</summary><p data-t="a9">Pon una tarifa por hora o por día en la cita y el pago se calcula con tus horas. Lo que pase de 12 horas al día puede contarse como horas extra.</p></details>
+      <details><summary data-t="q10">¿Calcula la retención del 3,3% o el IVA?</summary><p data-t="a10">Sí. Los autónomos ven el importe tras la retención del 3,3%, y las empresas lo ven con el 10% de IVA añadido.</p></details>
+      <details><summary data-t="q11">¿Puedo ver qué está cobrado?</summary><p data-t="a11">Los totales cobrados y pendientes aparecen sobre el calendario, y puedes agrupar por cliente y compartir un resumen.</p></details>
     </div>
-    <div class="qgroup"><h3 data-t="qg3">PC 프로그램</h3>
-      <details><summary data-t="q12">휴대폰과 PC가 어떻게 이어지나요?</summary><p data-t="a12">같은 계정(카카오·구글)으로 로그인하면 일정·가계부·채팅이 같은 서버에 저장돼요. 한쪽에서 고치면 다른 쪽에도 바로 보여요.</p></details>
-      <details><summary data-t="q13">PC 프로그램 새 버전은 어떻게 받나요?</summary><p data-t="a13">프로그램이 알아서 받아 두었다가, 종료하거나 알림을 누르면 설치돼요. 다시 다운로드할 필요 없어요.</p></details>
-      <details><summary data-t="q14">PC 알림이 다른 알림에 가려져요.</summary><p data-t="a14">설정 → PC 프로그램 → 알림 위치에서 <b>오른쪽 위</b>를 고르세요. 휴대폰과 연결 같은 윈도우 알림과 겹치지 않아요.</p></details>
-      <details><summary data-t="q15">설치할 때 "PC 보호" 창이 떠요.</summary><p data-t="a15">새로 나온 프로그램이라 나오는 안내예요. <b>추가 정보</b> → <b>실행</b>을 누르면 설치돼요.</p></details>
-      <details><summary data-t="q16">바탕화면에 달력을 띄울 수 있나요?</summary><p data-t="a16">네. 설정 → PC 프로그램에서 바탕화면 달력 위젯과 작업 표시줄 위 한 줄 달력을 켤 수 있어요.</p></details>
+    <div class="qgroup"><h3 data-t="qg3">App para PC</h3>
+      <details><summary data-t="q12">¿Cómo se sincronizan el móvil y el PC?</summary><p data-t="a12">Inicia sesión con la misma cuenta (Kakao o Google) y las citas, cuentas y chats se guardan en el mismo servidor. Los cambios aparecen enseguida en el otro lado.</p></details>
+      <details><summary data-t="q13">¿Cómo recibo las actualizaciones del PC?</summary><p data-t="a13">El programa descarga las nuevas versiones solo y las instala al cerrarlo o al pulsar el aviso. No hace falta volver a descargar.</p></details>
+      <details><summary data-t="q14">Los avisos del PC quedan tapados por otros avisos.</summary><p data-t="a14">Ve a Ajustes → App para PC → Posición de avisos y elige <b>Arriba a la derecha</b> para que no se tapen con avisos de Windows como Vínculo móvil.</p></details>
+      <details><summary data-t="q15">Al instalar sale "Windows protegió su PC".</summary><p data-t="a15">Aparece porque el programa es nuevo. Pulsa <b>Más información</b> → <b>Ejecutar de todas formas</b>.</p></details>
+      <details><summary data-t="q16">¿Puedo tener un calendario en el escritorio?</summary><p data-t="a16">Sí. Activa el widget de calendario de escritorio y el calendario de una línea sobre la barra de tareas en Ajustes → App para PC.</p></details>
     </div>
-    <div class="qgroup"><h3 data-t="qg4">채팅·기타</h3>
-      <details><summary data-t="q17">채팅으로 무엇을 보낼 수 있나요?</summary><p data-t="a17">친구·그룹·일정 대화방에서 글, 사진, 파일, 연락처, 일정을 보낼 수 있어요. 사진은 크게 보고 저장·공유할 수 있어요.</p></details>
-      <details><summary data-t="q18">휴대폰을 바꾸면 기록은요?</summary><p data-t="a18">같은 계정으로 로그인하면 일정이 그대로 이어져요. 클라우드 백업(설정 → 백업)에 올려 둔 것은 언제든 불러올 수 있어요.</p></details>
-      <details><summary data-t="q20">구글·삼성·네이버 달력의 일정을 옮겨 올 수 있나요?</summary><p data-t="a20">네. 설정 → 데이터 백업에서 쓰던 달력(구글·삼성·네이버·타임트리·아이폰·아웃룩)을 고르면 방법이 나와요. 달력 주소나 .ics 파일로 일정을 가져오고, 내 일정을 다른 달력으로 내보낼 수도 있어요.</p></details>
-      <details><summary data-t="q19">아이폰이나 맥에서도 되나요?</summary><p data-t="a19">지금은 안드로이드(Google Play)와 윈도우 10·11을 지원해요. 아이폰은 준비 중이에요.</p></details>
+    <div class="qgroup"><h3 data-t="qg4">Chat y más</h3>
+      <details><summary data-t="q17">¿Qué puedo enviar por chat?</summary><p data-t="a17">En chats de amigos, grupos y citas puedes enviar texto, fotos, archivos, contactos y citas. Las fotos se abren a pantalla completa para guardarlas o compartirlas.</p></details>
+      <details><summary data-t="q18">¿Qué pasa si cambio de móvil?</summary><p data-t="a18">Inicia sesión con la misma cuenta y tus citas siguen ahí. Lo que tengas en la copia en la nube (Ajustes → Copia de seguridad) se puede restaurar cuando quieras.</p></details>
+      <details><summary data-t="q20">¿Puedo traer eventos de Google, Samsung o Naver Calendar?</summary><p data-t="a20">Sí. En Ajustes → Copia de seguridad de datos, elige el calendario que usabas (Google, Samsung, Naver, TimeTree, iPhone u Outlook) y verás los pasos. Importa eventos desde una dirección de calendario o un archivo .ics, y exporta los tuyos a otro calendario.</p></details>
+      <details><summary data-t="q19">¿Funciona en iPhone o Mac?</summary><p data-t="a19">Ahora puedes descargar la app para PC con Windows 10 y 11. La app para Android (Google Play) y la app para iPhone (iOS, App Store) llegarán pronto.</p></details>
     </div>
   </div>
 </div></section>
@@ -386,70 +409,98 @@ footer .docs{margin-top:8px}
 <div class="wrap">
   <div class="final rv">
     <img src="../icon.png" alt="">
-    <h2 data-t="fH">오늘부터 달력 한 장으로</h2>
-    <p data-t="fP">휴대폰에서 시작하고, PC에서 크게 보세요.</p>
+    <h2 data-t="fH">Un solo calendario, desde hoy</h2>
+    <p data-t="fP">Empieza en el móvil y míralo en grande en el PC.</p>
     <div class="btns">
-      <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.freelance.calendar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 2.8c-.3.2-.5.6-.5 1.1v16.2c0 .5.2.9.5 1.1l9.1-9.2zM15 13.4l2.6 2.6-11 6.3zM15 10.6 6.6 1.7l11 6.3zM18.7 8.7l3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.8-2.8z"/></svg><span data-t="gp">Google Play</span></a>
-      <a class="btn btn-line dlLink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-t="win">Windows 다운로드</span></a>
+      <span class="btn btn-soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 2.8c-.3.2-.5.6-.5 1.1v16.2c0 .5.2.9.5 1.1l9.1-9.2zM15 13.4l2.6 2.6-11 6.3zM15 10.6 6.6 1.7l11 6.3zM18.7 8.7l3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.8-2.8z"/></svg><span data-t="gpF">Google Play · Próximamente</span></span>
+      <span class="btn btn-soon"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h8V5zm3 14.2v1.4h2v-1.4z"/></svg><span data-t="iosF">App Store · Próximamente</span></span>
+      <a class="btn btn-line dlLink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-t="win">Descargar para Windows</span></a>
     </div>
   </div>
 </div>
 
 <footer>
-  <div>© Sparkle Korea · <a href="https://github.com/sparklekorea/calendar-pc/releases" target="_blank" rel="noopener" data-t="all">PC 모든 버전</a></div>
-  <div class="docs"><a href="../guide.html" data-t="fGuide">사용 설명서</a> · <a href="../privacy.html" data-t="fPrivacy"><b>개인정보처리방침</b></a> · <a href="../terms.html" data-t="fTerms">이용약관</a> · <a href="mailto:contact@sparklekorea.com" data-t="fMail">문의</a></div>
+  <div>© Sparkle Korea · <a href="https://github.com/sparklekorea/calendar-pc/releases" target="_blank" rel="noopener" data-t="all">Todas las versiones para PC</a></div>
+  <div class="docs"><a href="../guide.html" data-t="fGuide">Guía de uso (en coreano)</a> · <a href="../privacy.html" data-t="fPrivacy">Política de privacidad (en coreano)</a> · <a href="../terms.html" data-t="fTerms">Términos (en coreano)</a> · <a href="mailto:contact@sparklekorea.com" data-t="fMail">Contacto</a> · <a href="https://sobmh.tistory.com/" target="_blank" rel="noopener" data-t="ftBlog">Blog (en coreano)</a></div>
 </footer>
 
 <script>
 // ===== 스파클코리아 공통 언어 처리 (sparklekorea.com · calendar · macro · dmx 모두 같은 코드) =====
 // 고른 언어를 sparklekorea.com 전체가 함께 기억합니다 (쿠키 domain=.sparklekorea.com).
 // 다른 스파클코리아 사이트로 가는 링크에는 ?lang= 을 붙여서, 사이트를 옮겨도 언어가 그대로입니다.
-// 처음 오면 브라우저 언어 → 지원 안 하는 언어면 영어.
+// 언어는 주소가 정함(/ = 한국어, /en/ 등). 다른 언어 사용자에게는 선택 안내만.
 var SK_LANGS = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '中文'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch']];
 function skOk(x) { return SK_LANGS.some(function (l) { return l[0] === x; }); }
+function skPage() { var pl = document.documentElement.getAttribute('data-sk-page'); return skOk(pl) ? pl : 'ko'; }
+// 지금 페이지에서 본 l 언어 첫 페이지 주소 (lang 이 아닌 다른 ?값과 #위치는 그대로)
+function skUrl(l) {
+  var base = skPage() === 'ko' ? './' : '../';
+  var rest = '';
+  try { var p = new URLSearchParams(location.search); p.delete('lang'); rest = p.toString(); } catch (e) {}
+  return (l === 'ko' ? base : base + l + '/') + (rest ? '?' + rest : '') + location.hash;
+}
+/* sk-lang-fixed */
 function skDetect() {
   var q = null;
   try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-  if (skOk(q)) return q;
-  var pl = document.documentElement.getAttribute('data-sk-page');
-  if (skOk(pl)) return pl;
-  var m = document.cookie.match(/(?:^|; )sk_lang=([a-z]{2})/);
-  if (m && skOk(m[1])) return m[1];
-  try { var s = localStorage.getItem('lang'); if (skOk(s)) return s; } catch (e) {}
-  var n = String(navigator.language || 'en').slice(0, 2).toLowerCase();
-  return skOk(n) ? n : 'en';
+  if (skOk(q)) { skSave(q); try { location.replace(skUrl(q)); } catch (e) {} }
+  return skPage();
 }
 function skSave(l) {
   var dom = /(^|\.)sparklekorea\.com$/.test(location.hostname) ? '; domain=.sparklekorea.com' : '';
   document.cookie = 'sk_lang=' + l + dom + '; path=/; max-age=31536000; SameSite=Lax';
   try { localStorage.setItem('lang', l); } catch (e) {}
 }
-// 스파클코리아 사이트끼리 가는 링크에 지금 언어를 붙임 (?lang=xx)
+// 다른 스파클코리아 사이트 첫 페이지 링크는 언어 폴더 주소로. 설명서·약관(.html)은 한국어뿐이라 그대로
 function skLinks(l) {
   document.querySelectorAll('a[href]').forEach(function (a) {
     try {
       var u = new URL(a.getAttribute('href'), location.href);
-      if (!/(^|\.)sparklekorea\.com$/.test(u.hostname) || u.hostname === location.hostname) return;
-      var p = u.pathname, lp = (p.length === 4 && p.charAt(0) === '/' && p.charAt(3) === '/') ? p.slice(1, 3) : null; if (p === '/' || (lp && skOk(lp))) { u.pathname = l === 'ko' ? '/' : '/' + l + '/'; u.searchParams.delete('lang'); if (l === 'ko') u.searchParams.set('lang', 'ko'); } /* sk-lang-path */ else u.searchParams.set('lang', l);
+      if (!/(^|\.)sparklekorea\.com$/.test(u.hostname) || u.hostname === location.hostname) return; if (u.hostname.indexOf('quote.') === 0) return; // 견적서 사이트는 언어 폴더가 없음
+      var p = u.pathname, lp = (p.length === 4 && p.charAt(0) === '/' && p.charAt(3) === '/') ? p.slice(1, 3) : null;
+      if (p === '/' || (lp && skOk(lp))) { u.pathname = l === 'ko' ? '/' : '/' + l + '/'; u.searchParams.delete('lang'); }
+      else if (!/\.html$/.test(p)) u.searchParams.set('lang', l);
       a.href = u.toString();
     } catch (e) {}
   });
 }
-// <select id="lang" class="lang"> 를 7개 언어로 채우고, 바꾸면 onChange(언어) 를 부름
-function skPicker(sel, cur, onChange) {
+// <select id="lang" class="lang"> 를 7개 언어로 채우고, 바꾸면 그 언어 주소로 이동
+function skPicker(sel, cur) {
   sel.innerHTML = SK_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === cur ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('');
-  sel.onchange = function () { skSave(sel.value); var pg = document.documentElement.getAttribute('data-sk-page'); if (pg) { try { history.replaceState(null, '', sel.value === 'ko' ? '../' : '../' + sel.value + '/'); document.documentElement.setAttribute('data-sk-page', sel.value === 'ko' ? '' : sel.value); } catch (e) {} } /* sk-lang-url */ onChange(sel.value); };
+  sel.onchange = function () { skSave(sel.value); if (sel.value !== skPage()) location.href = skUrl(sel.value); };
+  skSuggest();
+}
+// 한국어 첫 페이지에 온 다른 언어 사용자에게는 자동으로 바꾸지 않고 안내만
+function skSuggest() {
+  if (skPage() !== 'ko' || /[?&]lang=/.test(location.search)) return;
+  var w = null, m = document.cookie.match(/(?:^|; )sk_lang=([a-z]{2})/);
+  if (m) w = m[1];
+  try { if (!skOk(w)) w = localStorage.getItem('lang'); if (sessionStorage.getItem('sk_hint')) return; } catch (e) {}
+  if (!skOk(w)) { w = String(navigator.language || 'ko').slice(0, 2).toLowerCase(); if (!skOk(w)) w = 'en'; }
+  if (w === 'ko') return;
+  var T = { en: ['This page is also available in English', 'View'], ja: ['このページは日本語でもご覧いただけます', '日本語で見る'], zh: ['本页面也有中文版', '查看中文版'], es: ['Esta página también está en español', 'Ver'], pt: ['Esta página também está em português', 'Ver'], de: ['Diese Seite gibt es auch auf Deutsch', 'Ansehen'] };
+  var box = document.createElement('div');
+  box.id = 'sk-hint'; box.setAttribute('lang', w === 'zh' ? 'zh-CN' : w);
+  box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:200;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#17181e;color:#f2ede3;border:1px solid rgba(231,201,137,.45);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:14px;line-height:1.4';
+  var t = document.createElement('span'); t.style.flex = '1'; t.textContent = T[w][0];
+  var go = document.createElement('a'); go.href = skUrl(w); go.textContent = T[w][1]; go.style.cssText = 'color:#17181e;background:#e7c989;border-radius:999px;padding:6px 14px;font-weight:800;white-space:nowrap'; go.onclick = function () { skSave(w); };
+  var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7'; x.style.cssText = 'background:none;border:0;color:inherit;font-size:20px;cursor:pointer;padding:0 2px'; x.onclick = function () { try { sessionStorage.setItem('sk_hint', '1'); } catch (e) {} box.remove(); };
+  box.appendChild(t); box.appendChild(go); box.appendChild(x); document.body.appendChild(box);
 }
 // ===== 공통 언어 처리 끝 =====
 var DL = 'https://github.com/sparklekorea/calendar-pc/releases/latest/download/SparkleCalendar-Setup.exe';
 document.querySelectorAll('.dlLink').forEach(function (a) { a.href = DL; });
 var EN = {
+  iosF: "App Store · Coming soon",
+  gpF: "Google Play · Coming soon",
+  iosS: "iPhone app · App Store",
+  ftBlog: "Blog (Korean)",
   fGuide: 'User guide (Korean)', fPrivacy: 'Privacy policy (Korean)', fTerms: 'Terms (Korean)', fMail: 'Contact', brand: 'Sparkle Calendar', nav1: 'Features', nav2: 'PC app', nav3: 'FAQ', navdl: 'Download',
   badge: 'A calendar for freelancers and field workers',
   h1: 'Your schedule and money,<br><span class="gold">on one calendar</span>',
   lead: 'Where you worked, what you were paid and what is still unpaid. Sparkle Calendar puts it all on one calendar, and your phone and PC stay in sync with the same account.',
-  gpS: 'Phone app', gp: 'Google Play', winS: 'PC app · Free', win: 'Download for Windows',
-  note: 'Free phone app · 30-day free Premium trial',
+  gpS: "Phone app · Google Play", gp: "Coming soon", winS: 'PC app · Free', win: 'Download for Windows',
+  note: "The phone apps (Android and iOS) are coming soon · The PC app is available now",
   onphone: 'To get the PC app, open <b>calendar.sparklekorea.com</b> on your PC.',
   appS: 'PHONE APP', appH: 'Built around a working day', appP: 'You write the schedule, Sparkle Calendar does the math.',
   m1: 'Money on your calendar', m1d: 'Daily earnings and this month’s paid / unpaid totals right on the calendar.',
@@ -482,7 +533,7 @@ var EN = {
   q2: "How does the free trial work?",
   a2: "You get every Premium feature for 30 days from your first sign-in. When it ends your events and records stay; only Premium features lock.",
   q3: "Does Premium bought on my phone work on the PC?",
-  a3: "Yes. You pay in the phone app (Google Play), and Premium also unlocks on the PC app signed in with the same account.",
+  a3: "Yes. You pay in the phone app (Google Play), and Premium also unlocks on the PC app signed in with the same account. The Android and iOS phone apps are coming soon.",
   qg1: "Auto clock-in",
   q4: "How does auto clock-in work?",
   a4: "Add a work place to an event. On that day, arriving near the place (about 300 m) clocks you in and leaving clocks you out, with an alert. Location permission must be set to <b>Allow all the time</b>.",
@@ -518,17 +569,21 @@ var EN = {
   q18: "What happens if I change phones?",
   a18: "Sign in with the same account and your events carry over. Anything in cloud backup (Settings → Backup) can be restored at any time.",
   q19: "Does it work on iPhone or Mac?",
-  a19: "For now it supports Android (Google Play) and Windows 10 and 11. iPhone is in the works.",
+  a19: "Right now you can get the PC app for Windows 10 and 11. The Android (Google Play) app and the iPhone (iOS, App Store) app are coming soon.",
   q20: "Can I bring over events from Google, Samsung or Naver Calendar?", a20: "Yes. In Settings → Data backup, pick the calendar you used (Google, Samsung, Naver, TimeTree, iPhone or Outlook) to see the steps. Import events from a calendar address or an .ics file, and export yours to another calendar too.",
   fH: 'One calendar, starting today', fP: 'Start on your phone, see it big on your PC.', all: 'All PC versions'
 };
 var JA = {
+  iosF: "App Store · 公開準備中",
+  gpF: "Google Play · 公開準備中",
+  iosS: "iPhoneアプリ · App Store",
+  ftBlog: "ブログ（韓国語）",
   fGuide: "ユーザーガイド（韓国語）", fPrivacy: "プライバシーポリシー（韓国語）", fTerms: "利用規約（韓国語）", fMail: "お問い合わせ", brand: "Sparkle Calendar", nav1: "機能", nav2: "PC版", nav3: "よくある質問", navdl: "ダウンロード",
   badge: "フリーランス・現場で働く人のカレンダー",
   h1: "予定とお金を<br><span class=\"gold\">ひとつのカレンダーで</span>",
   lead: "いつどこで働いたか、いくらもらって、いくら未払いか。Sparkle Calendar がカレンダー1枚にまとめます。スマホとPCは同じアカウントでつながります。",
-  gpS: "スマホアプリ", gp: "Google Play", winS: "PC版 · 無料", win: "Windows版ダウンロード",
-  note: "スマホアプリ無料 · プレミアム30日間無料体験",
+  gpS: "スマホアプリ · Google Play", gp: "公開準備中", winS: "PC版 · 無料", win: "Windows版ダウンロード",
+  note: "スマホアプリ（Android・iOS）は公開準備中 · PC版は今すぐダウンロードできます",
   onphone: "PC版は、PCで <b>calendar.sparklekorea.com</b> を開いてダウンロードしてください。",
   appS: "スマホアプリ", appH: "働く人の一日に合わせた機能", appP: "予定を書けば、お金の計算は Sparkle Calendar におまかせ。",
   m1: "カレンダーでお金が見える", m1d: "日ごとの収入と、今月の入金・未入金の合計がカレンダーの上に。",
@@ -561,7 +616,7 @@ var JA = {
   q2: "無料体験はどうなっていますか？",
   a2: "初めてログインした日から30日間、プレミアム機能をすべて試せます。体験が終わっても書いた予定や記録はそのまま残り、プレミアム機能だけがロックされます。",
   q3: "スマホでプレミアムを買えばPCでも使えますか？",
-  a3: "はい。お支払いはスマホアプリ（Google Play）で行い、同じアカウントでログインしたPC版でもプレミアムが使えます。",
+  a3: "はい。お支払いはスマホアプリ（Google Play）で行い、同じアカウントでログインしたPC版でもプレミアムが使えます。Android・iOSのスマホアプリは現在公開準備中です。",
   qg1: "自動出退勤",
   q4: "自動出退勤はどう動きますか？",
   a4: "予定に働く場所を書いておくと、その日その場所の近く（約300m以内）に着いたときに出勤、離れたときに退勤が自動で記録され、通知が届きます。スマホの位置情報の権限を<b>常に許可</b>にしておく必要があります。",
@@ -597,17 +652,21 @@ var JA = {
   q18: "スマホを機種変更したら記録は？",
   a18: "同じアカウントでログインすれば予定はそのまま引き継がれます。クラウドバックアップ（設定 → バックアップ）に保存したものはいつでも復元できます。",
   q19: "iPhone や Mac でも使えますか？",
-  a19: "今は Android（Google Play）と Windows 10・11 に対応しています。iPhone 版は準備中です。",
+  a19: "今は Windows 10・11 の PC版をダウンロードできます。Android（Google Play）版と iPhone（iOS・App Store）版は公開準備中です。",
   q20: "Google・Samsung・Naver カレンダーの予定を移せますか？", a20: "はい。設定 → データのバックアップで使っていたカレンダー（Google・Samsung・Naver・TimeTree・iPhone・Outlook）を選ぶと手順が出ます。カレンダーの URL や .ics ファイルで予定を取り込み、自分の予定をほかのカレンダーへ書き出すこともできます。",
   fH: "今日から、カレンダー1枚で", fP: "スマホではじめて、PCで大きく見よう。", all: "PC版の全バージョン"
 };
 var ZH = {
+  iosF: "App Store · 即将上线",
+  gpF: "Google Play · 即将上线",
+  iosS: "iPhone 应用 · App Store",
+  ftBlog: "博客（韩语）",
   fGuide: "使用说明（韩语）", fPrivacy: "隐私政策（韩语）", fTerms: "使用条款（韩语）", fMail: "联系我们", brand: "Sparkle Calendar", nav1: "功能", nav2: "电脑版", nav3: "常见问题", navdl: "下载",
   badge: "为自由职业者和现场工作者打造的日历",
   h1: "日程和收入<br><span class=\"gold\">一个日历全搞定</span>",
   lead: "在哪儿干了活、收到多少钱、还有多少没到账。Sparkle Calendar 帮你整理在一张日历上，手机和电脑用同一个账号同步。",
-  gpS: "手机应用", gp: "Google Play", winS: "电脑版 · 免费", win: "下载 Windows 版",
-  note: "手机应用免费 · 高级版免费试用30天",
+  gpS: "手机应用 · Google Play", gp: "即将上线", winS: "电脑版 · 免费", win: "下载 Windows 版",
+  note: "手机应用（Android、iOS）即将上线 · 电脑版现在即可下载",
   onphone: "电脑版请在电脑上打开 <b>calendar.sparklekorea.com</b> 下载。",
   appS: "手机应用", appH: "贴合工作日常的功能", appP: "你只管记日程，算钱交给 Sparkle Calendar。",
   m1: "日历上直接看到钱", m1d: "每天的收入、本月已到账和未到账的合计，都显示在日历上。",
@@ -640,7 +699,7 @@ var ZH = {
   q2: "免费试用是怎样的？",
   a2: "从第一次登录起30天内，可以体验全部高级功能。试用结束后，已记录的日程和数据都会保留，只是高级功能会被锁定。",
   q3: "在手机上买了高级版，电脑上也能用吗？",
-  a3: "可以。在手机应用（Google Play）中付款，用同一账号登录的电脑版也会解锁高级版。",
+  a3: "可以。在手机应用（Google Play）中付款，用同一账号登录的电脑版也会解锁高级版。Android 和 iOS 手机应用目前即将上线。",
   qg1: "自动打卡",
   q4: "自动打卡是怎么工作的？",
   a4: "在日程里填上工作地点，当天到达该地点附近（约300米内）时自动上班打卡，离开时自动下班打卡，并发送通知。需要把手机定位权限设为<b>始终允许</b>。",
@@ -676,17 +735,21 @@ var ZH = {
   q18: "换手机后记录还在吗？",
   a18: "用同一账号登录，日程会原样保留。上传到云端备份（设置 → 备份）的内容随时都能恢复。",
   q19: "iPhone 或 Mac 能用吗？",
-  a19: "目前支持 Android（Google Play）和 Windows 10、11。iPhone 版正在准备中。",
+  a19: "目前可以下载 Windows 10、11 电脑版。Android（Google Play）应用和 iPhone（iOS，App Store）应用即将上线。",
   q20: "可以把谷歌、三星、Naver 日历的日程搬过来吗？", a20: "可以。在 设置 → 数据备份 中选择你用过的日历（谷歌、三星、Naver、TimeTree、iPhone、Outlook），就会显示操作方法。可以通过日历地址或 .ics 文件导入日程，也可以把自己的日程导出到其他日历。",
   fH: "从今天起，一张日历就够了", fP: "在手机上开始，在电脑上看个清楚。", all: "电脑版所有版本"
 };
 var ES = {
+  iosF: "App Store · Próximamente",
+  gpF: "Google Play · Próximamente",
+  iosS: "App para iPhone · App Store",
+  ftBlog: "Blog (en coreano)",
   fGuide: "Guía de uso (en coreano)", fPrivacy: "Política de privacidad (en coreano)", fTerms: "Términos (en coreano)", fMail: "Contacto", brand: "Sparkle Calendar", nav1: "Funciones", nav2: "App para PC", nav3: "Preguntas", navdl: "Descargar",
   badge: "Un calendario para autónomos y trabajadores de campo",
   h1: "Tu agenda y tu dinero,<br><span class=\"gold\">en un solo calendario</span>",
   lead: "Dónde trabajaste, cuánto cobraste y cuánto te deben. Sparkle Calendar lo pone todo en un calendario, y tu móvil y tu PC se sincronizan con la misma cuenta.",
-  gpS: "App para móvil", gp: "Google Play", winS: "App para PC · Gratis", win: "Descargar para Windows",
-  note: "App para móvil gratis · 30 días de Premium gratis",
+  gpS: "App para móvil · Google Play", gp: "Próximamente", winS: "App para PC · Gratis", win: "Descargar para Windows",
+  note: "Las apps para móvil (Android e iOS) llegarán pronto · La app para PC ya está disponible",
   onphone: "Para la app de PC, abre <b>calendar.sparklekorea.com</b> en tu ordenador.",
   appS: "APP PARA MÓVIL", appH: "Pensada para tu día de trabajo", appP: "Tú apuntas la agenda; Sparkle Calendar hace las cuentas.",
   m1: "El dinero, en tu calendario", m1d: "Lo que ganas cada día y los totales cobrados y pendientes del mes, sobre el calendario.",
@@ -719,7 +782,7 @@ var ES = {
   q2: "¿Cómo funciona la prueba gratis?",
   a2: "Tienes todas las funciones Premium durante 30 días desde tu primer inicio de sesión. Al terminar, tus citas y registros se quedan; solo se bloquean las funciones Premium.",
   q3: "Si compro Premium en el móvil, ¿funciona en el PC?",
-  a3: "Sí. Pagas en la app del móvil (Google Play) y Premium también se activa en la app de PC con la misma cuenta.",
+  a3: "Sí. Pagas en la app del móvil (Google Play) y Premium también se activa en la app de PC con la misma cuenta. Las apps para Android e iOS llegarán pronto.",
   qg1: "Fichaje automático",
   q4: "¿Cómo funciona el fichaje automático?",
   a4: "Añade un lugar de trabajo a la cita. Ese día, al llegar cerca (unos 300 m) se ficha la entrada y al irte la salida, con un aviso. El permiso de ubicación debe estar en <b>Permitir todo el tiempo</b>.",
@@ -755,17 +818,21 @@ var ES = {
   q18: "¿Qué pasa si cambio de móvil?",
   a18: "Inicia sesión con la misma cuenta y tus citas siguen ahí. Lo que tengas en la copia en la nube (Ajustes → Copia de seguridad) se puede restaurar cuando quieras.",
   q19: "¿Funciona en iPhone o Mac?",
-  a19: "Por ahora es compatible con Android (Google Play) y Windows 10 y 11. La versión para iPhone está en camino.",
+  a19: "Ahora puedes descargar la app para PC con Windows 10 y 11. La app para Android (Google Play) y la app para iPhone (iOS, App Store) llegarán pronto.",
   q20: "¿Puedo traer eventos de Google, Samsung o Naver Calendar?", a20: "Sí. En Ajustes → Copia de seguridad de datos, elige el calendario que usabas (Google, Samsung, Naver, TimeTree, iPhone u Outlook) y verás los pasos. Importa eventos desde una dirección de calendario o un archivo .ics, y exporta los tuyos a otro calendario.",
   fH: "Un solo calendario, desde hoy", fP: "Empieza en el móvil y míralo en grande en el PC.", all: "Todas las versiones para PC"
 };
 var PT = {
+  iosF: "App Store · Em breve",
+  gpF: "Google Play · Em breve",
+  iosS: "App para iPhone · App Store",
+  ftBlog: "Blog (em coreano)",
   fGuide: "Guia de uso (em coreano)", fPrivacy: "Política de privacidade (em coreano)", fTerms: "Termos de uso (em coreano)", fMail: "Contato", brand: "Sparkle Calendar", nav1: "Recursos", nav2: "App para PC", nav3: "Perguntas", navdl: "Baixar",
   badge: "Um calendário para autônomos e quem trabalha em campo",
   h1: "Sua agenda e seu dinheiro,<br><span class=\"gold\">em um só calendário</span>",
   lead: "Onde você trabalhou, quanto recebeu e quanto ainda falta receber. O Sparkle Calendar coloca tudo em um calendário, e o celular e o PC ficam sincronizados na mesma conta.",
-  gpS: "App para celular", gp: "Google Play", winS: "App para PC · Grátis", win: "Baixar para Windows",
-  note: "App para celular grátis · 30 dias de Premium grátis",
+  gpS: "App para celular · Google Play", gp: "Em breve", winS: "App para PC · Grátis", win: "Baixar para Windows",
+  note: "Os apps para celular (Android e iOS) chegam em breve · O app para PC já está disponível",
   onphone: "Para o app de PC, abra <b>calendar.sparklekorea.com</b> no computador.",
   appS: "APP PARA CELULAR", appH: "Feito para o seu dia de trabalho", appP: "Você anota a agenda; o Sparkle Calendar faz as contas.",
   m1: "Dinheiro no calendário", m1d: "Ganhos do dia e totais recebidos e pendentes do mês, direto no calendário.",
@@ -798,7 +865,7 @@ var PT = {
   q2: "Como funciona o teste grátis?",
   a2: "Você tem todos os recursos Premium por 30 dias a partir do primeiro login. Quando acaba, seus compromissos e registros continuam; só os recursos Premium ficam bloqueados.",
   q3: "O Premium comprado no celular funciona no PC?",
-  a3: "Sim. Você paga no app do celular (Google Play) e o Premium também é liberado no app de PC com a mesma conta.",
+  a3: "Sim. Você paga no app do celular (Google Play) e o Premium também é liberado no app de PC com a mesma conta. Os apps para Android e iOS chegam em breve.",
   qg1: "Ponto automático",
   q4: "Como funciona o ponto automático?",
   a4: "Adicione um local de trabalho ao compromisso. Nesse dia, ao chegar perto do local (cerca de 300 m) a entrada é registrada e, ao sair, a saída, com um alerta. A permissão de localização precisa estar em <b>Permitir o tempo todo</b>.",
@@ -834,17 +901,21 @@ var PT = {
   q18: "E se eu trocar de celular?",
   a18: "Entre com a mesma conta e seus compromissos continuam lá. O que estiver no backup na nuvem (Configurações → Backup) pode ser restaurado quando quiser.",
   q19: "Funciona no iPhone ou no Mac?",
-  a19: "Por enquanto, funciona no Android (Google Play) e no Windows 10 e 11. A versão para iPhone está a caminho.",
+  a19: "Por enquanto você pode baixar o app para PC com Windows 10 e 11. O app para Android (Google Play) e o app para iPhone (iOS, App Store) chegam em breve.",
   q20: "Posso trazer eventos do Google, Samsung ou Naver Calendar?", a20: "Sim. Em Configurações → Backup de dados, escolha o calendário que você usava (Google, Samsung, Naver, TimeTree, iPhone ou Outlook) para ver o passo a passo. Importe eventos por um endereço de calendário ou arquivo .ics e exporte os seus para outro calendário.",
   fH: "Um só calendário, a partir de hoje", fP: "Comece no celular e veja em tela grande no PC.", all: "Todas as versões para PC"
 };
 var DE = {
+  iosF: "App Store · Bald verfügbar",
+  gpF: "Google Play · Bald verfügbar",
+  iosS: "iPhone-App · App Store",
+  ftBlog: "Blog (Koreanisch)",
   fGuide: "Anleitung (Koreanisch)", fPrivacy: "Datenschutz (Koreanisch)", fTerms: "Nutzungsbedingungen (Koreanisch)", fMail: "Kontakt", brand: "Sparkle Calendar", nav1: "Funktionen", nav2: "PC-Programm", nav3: "FAQ", navdl: "Download",
   badge: "Ein Kalender für Freiberufler und Leute im Außendienst",
   h1: "Termine und Geld<br><span class=\"gold\">in einem Kalender</span>",
   lead: "Wo du gearbeitet hast, was du bekommen hast und was noch offen ist. Sparkle Calendar bringt alles auf einen Kalender, und Handy und PC bleiben mit demselben Konto synchron.",
-  gpS: "Handy-App", gp: "Google Play", winS: "PC-Programm · Kostenlos", win: "Für Windows herunterladen",
-  note: "Handy-App kostenlos · Premium 30 Tage gratis testen",
+  gpS: "Handy-App · Google Play", gp: "Bald verfügbar", winS: "PC-Programm · Kostenlos", win: "Für Windows herunterladen",
+  note: "Die Handy-Apps (Android und iOS) kommen bald · Das PC-Programm gibt es schon jetzt",
   onphone: "Für das PC-Programm öffne <b>calendar.sparklekorea.com</b> auf deinem PC.",
   appS: "HANDY-APP", appH: "Gemacht für deinen Arbeitstag", appP: "Du trägst die Termine ein, Sparkle Calendar rechnet.",
   m1: "Geld im Kalender sehen", m1d: "Tagesverdienst und die bezahlten / offenen Summen des Monats direkt im Kalender.",
@@ -877,7 +948,7 @@ var DE = {
   q2: "Wie funktioniert der Gratis-Test?",
   a2: "Ab deiner ersten Anmeldung kannst du 30 Tage lang alle Premium-Funktionen nutzen. Danach bleiben deine Termine und Daten erhalten; nur die Premium-Funktionen werden gesperrt.",
   q3: "Gilt Premium vom Handy auch am PC?",
-  a3: "Ja. Du bezahlst in der Handy-App (Google Play), und Premium wird auch im PC-Programm mit demselben Konto freigeschaltet.",
+  a3: "Ja. Du bezahlst in der Handy-App (Google Play), und Premium wird auch im PC-Programm mit demselben Konto freigeschaltet. Die Apps für Android und iOS kommen bald.",
   qg1: "Automatische Zeiterfassung",
   q4: "Wie funktioniert die automatische Zeiterfassung?",
   a4: "Trag beim Termin einen Arbeitsort ein. An dem Tag wirst du eingestempelt, wenn du in die Nähe kommst (ca. 300 m), und ausgestempelt, wenn du gehst, mit Benachrichtigung. Die Standortberechtigung muss auf <b>Immer zulassen</b> stehen.",
@@ -913,7 +984,7 @@ var DE = {
   q18: "Was passiert, wenn ich das Handy wechsle?",
   a18: "Mit demselben Konto anmelden, und deine Termine sind wieder da. Was im Cloud-Backup liegt (Einstellungen → Backup), kannst du jederzeit wiederherstellen.",
   q19: "Läuft es auf iPhone oder Mac?",
-  a19: "Im Moment werden Android (Google Play) und Windows 10 und 11 unterstützt. Eine iPhone-Version ist in Arbeit.",
+  a19: "Zurzeit gibt es das PC-Programm für Windows 10 und 11. Die Android-App (Google Play) und die iPhone-App (iOS, App Store) kommen bald.",
   q20: "Kann ich Termine aus Google, Samsung oder Naver Kalender übernehmen?", a20: "Ja. Unter Einstellungen → Datensicherung den bisherigen Kalender (Google, Samsung, Naver, TimeTree, iPhone oder Outlook) wählen – dann erscheint die Anleitung. Termine per Kalenderadresse oder .ics-Datei importieren und eigene Termine in einen anderen Kalender exportieren.",
   fH: "Ab heute ein Kalender für alles", fP: "Am Handy starten, am PC groß sehen.", all: "Alle PC-Versionen"
 };
@@ -948,7 +1019,6 @@ function showMeta() {
 function apply() {
   var d = DICTS[lang] || EN;
   document.documentElement.lang = lang;
-  document.title = TITLES[lang] || 'Sparkle Calendar';
   document.querySelectorAll('[data-t]').forEach(function (e) { var k = e.getAttribute('data-t'); if (d[k] != null) e.innerHTML = d[k]; });
   if (window.qfind) { qfind.placeholder = QPH[lang] || QPH.en; if (qfind.value) qFilter(); }
   showMeta();
